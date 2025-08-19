@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwasthPath - Modern Health Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f7ff 100%);
+            min-height: 100vh;
+            color: #334155;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+        }
+
+        .card {
+            transition: all 0.3s ease;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .symptom-item:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-size: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-card.active {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 2px solid;
+        }
+
+        .feature-card:nth-child(1).active { border-color: #3b82f6; }
+        .feature-card:nth-child(2).active { border-color: #10b981; }
+        .feature-card:nth-child(3).active { border-color: #8b5cf6; }
+
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wave {
+            animation: wave 2s linear infinite;
+            transform-origin: 70% 70%;
+            display: inline-block;
+        }
+
+        @keyframes wave {
+            0% { transform: rotate(0deg); }
+            10% { transform: rotate(14deg); }
+            20% { transform: rotate(-8deg); }
+            30% { transform: rotate(14deg); }
+            40% { transform: rotate(-4deg); }
+            50% { transform: rotate(10deg); }
+            60% { transform: rotate(0deg); }
+            100% { transform: rotate(0deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="app" class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-blue-700 to-purple-700 text-white shadow-lg py-4 px-6 flex justify-between items-center sticky top-0 z-50">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white text-blue-600 p-2 rounded-xl shadow-lg">
+                    <i class="fas fa-heartbeat text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold">Swasth<span class="gradient-text">Path</span></h1>
+            </div>
+
+            <button id="theme-toggle" class="p-2 rounded-full bg-white bg-opacity-20 text-white hover:bg-opacity-30 transition-all">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow container mx-auto px-4 py-8">
+            <!-- Landing Page -->
+            <div id="landing-page" class="text-center max-w-6xl mx-auto">
+                <!-- Hero Section -->
+                <div class="relative bg-gradient-to-br from-blue-600 to-purple-600 text-white p-8 md:p-12 rounded-3xl shadow-xl mb-12 overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-full opacity-10">
+                        <div class="absolute top-10 left-10 w-20 h-20 rounded-full bg-white"></div>
+                        <div class="absolute bottom-20 right-20 w-32 h-32 rounded-full bg-white"></div>
+                        <div class="absolute top-1/3 right-10 w-16 h-16 rounded-full bg-white"></div>
+                    </div>
+
+                    <div class="relative z-10 max-w-3xl mx-auto">
+                        <h1 class="text-4xl md:text-5xl font-bold mb-4">Your Path to Better <span class="text-green-300">Health</span></h1>
+                        <p class="text-xl mb-8 opacity-90">Modern medical treatments and traditional remedies in one place</p>
+                        <button id="get-started" class="bg-white text-blue-600 hover:bg-blue-50 font-bold py-3 px-8 rounded-full text-lg transition-all transform hover:scale-105 shadow-lg pulse">
+                            Get Started <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+
+                    <div class="absolute bottom-0 right-0 w-48 h-48 md:w-64 md:h-64 -mb-8 -mr-8">
+                        <div class="absolute w-full h-full flex items-center justify-center floating">
+                            <div class="bg-green-400 rounded-full w-32 h-32 opacity-20"></div>
+                        </div>
+                        <div class="absolute w-full h-full flex items-center justify-center floating" style="animation-delay: 1s;">
+                            <div class="bg-white rounded-full w-24 h-24 opacity-10"></div>
+                        </div>
+                        <div class="absolute w-full h-full flex items-center justify-center floating" style="animation-delay: 2s;">
+                            <div class="bg-purple-400 rounded-full w-16 h-16 opacity-20"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="feature-card card bg-white dark:bg-slate-800 p-6 shadow-lg transition-all" data-type="modern">
+                        <div class="text-blue-500 text-4xl mb-4">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 dark:text-white">Modern Medicine</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Evidence-based treatments approved by medical professionals</p>
+                    </div>
+
+                    <div class="feature-card card bg-white dark:bg-slate-800 p-6 shadow-lg transition-all" data-type="traditional">
+                        <div class="text-green-500 text-4xl mb-4">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 dark:text-white">Traditional Remedies</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Time-tested natural approaches from centuries of practice</p>
+                    </div>
+
+                    <div class="feature-card card bg-white dark:bg-slate-800 p-6 shadow-lg transition-all" data-type="assistant">
+                        <div class="text-purple-500 text-4xl mb-4">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 dark:text-white">Health Assistant</h3>
+                        <p class="text-gray-600 dark:text-gray-300">AI-powered health guidance available 24/7</p>
+                    </div>
+                </div>
+
+                <!-- Health Topics -->
+                <div id="health-topics" class="bg-gradient-to-r from-blue-100 to-purple-100 p-6 rounded-2xl shadow-md dark:from-slate-800 dark:to-slate-900 mb-12 fade-in">
+                    <h2 class="text-2xl font-bold mb-6 dark:text-white">Popular Health Topics</h2>
+                    <div id="health-topics-list" class="flex flex-wrap justify-center gap-3"></div>
+                </div>
+
+                <!-- Search Section (Second Interface) -->
+                <div id="search-section" class="hidden bg-white dark:bg-slate-800 rounded-2xl shadow-md p-6 mb-12 fade-in">
+                    <h2 class="text-2xl font-bold mb-4 dark:text-white">Search Diseases</h2>
+                    <p id="search-hint" class="text-sm text-gray-600 dark:text-gray-400 mb-4"></p>
+                    <div class="flex gap-2 mb-2">
+                        <input id="search-input" type="text" placeholder="Type a disease name, e.g., Diabetes" class="flex-grow px-4 py-3 rounded-lg border dark:border-slate-700 dark:bg-slate-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        <button id="search-button" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg transition-colors">
+                            <i class="fas fa-search mr-2"></i> Search
+                        </button>
+                    </div>
+                    <p id="search-message" class="text-sm text-red-600 dark:text-red-400"></p>
+                </div>
+
+                <!-- Information Section -->
+                <div id="info-section" class="hidden fade-in">
+                    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-md p-6 mb-6">
+                        <h2 id="info-title" class="text-2xl font-bold mb-4 dark:text-white"></h2>
+                        <div id="info-content" class="space-y-4"></div>
+                    </div>
+                    <button id="back-button" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Topics
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Chat Button -->
+        <button id="chat-toggle" class="fixed bottom-6 right-6 bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center text-2xl pulse">
+            <i class="fas fa-comment-medical"></i>
+        </button>
+
+        <!-- Chat Panel -->
+        <div id="chat-panel" class="hidden fixed bottom-24 right-6 w-80 md:w-96 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl overflow-hidden z-50">
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-robot text-white"></i>
+                    <span class="font-semibold">Health Assistant</span>
+                </div>
+                <button id="chat-close" class="text-white/90 hover:text-white"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="chat-messages" class="h-80 overflow-y-auto p-3 space-y-2 bg-slate-50 dark:bg-slate-900"></div>
+            <div id="chat-suggestions" class="px-3 py-2 flex flex-wrap gap-2 border-t dark:border-slate-700 bg-white dark:bg-slate-800">
+                <button data-prompt="symptoms of dengue" class="text-xs px-2 py-1 bg-slate-200 dark:bg-slate-700 rounded-full">Symptoms of Dengue</button>
+                <button data-prompt="modern treatment of diabetes" class="text-xs px-2 py-1 bg-slate-200 dark:bg-slate-700 rounded-full">Modern for Diabetes</button>
+                <button data-prompt="traditional remedy for cold" class="text-xs px-2 py-1 bg-slate-200 dark:bg-slate-700 rounded-full">Remedy for Cold</button>
+                <button data-action="connect-llm" class="ml-auto text-xs px-2 py-1 bg-purple-600 text-white rounded-full">Connect LLM</button>
+            </div>
+            <div class="p-3 border-t dark:border-slate-700 bg-white dark:bg-slate-800">
+                <div class="flex items-center gap-2">
+                    <input id="chat-input" type="text" placeholder="Ask about symptoms, treatment, prevention..." class="flex-grow px-3 py-2 rounded-lg border dark:border-slate-700 dark:bg-slate-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <button id="chat-send" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-white py-6 px-4 border-t dark:bg-slate-800 dark:border-slate-700">
+            <div class="container mx-auto text-center">
+                <p class="text-gray-600 dark:text-gray-400 text-sm">
+                    &copy; 2023 SwasthPath. This information is for educational purposes only.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Medical Database
+        const medicalDatabase = {
+            common_cold: {
+                name: "Common Cold",
+                description: "A viral infection of the upper respiratory tract, usually mild but uncomfortable.",
+                symptoms: [
+                    "Runny/stuffy nose",
+                    "Sneezing",
+                    "Sore throat",
+                    "Mild fever",
+                    "Fatigue",
+                    "Body ache"
+                ],
+                modern: [
+                    "Paracetamol for fever",
+                    "Antihistamines and decongestants",
+                    "Rest and hydration"
+                ],
+                traditional: [
+                    "Ginger tea with honey to soothe throat",
+                    "Tulsi decoction to boost immunity",
+                    "Steam inhalation with eucalyptus oil for congestion relief"
+                ],
+                more: {
+                    causes: [
+                        "Usually caused by rhinoviruses and other respiratory viruses",
+                        "Spreads via droplets and contaminated hands/surfaces"
+                    ],
+                    prevention: [
+                        "Frequent handwashing",
+                        "Avoid close contact with sick individuals",
+                        "Clean high‑touch surfaces"
+                    ],
+                    lifestyle: [
+                        "Adequate rest and fluid intake",
+                        "Saline nasal sprays and humidifier use",
+                        "Warm soups/teas to soothe throat"
+                    ],
+                    doctorAdvice: [
+                        "High fever lasting more than 3 days",
+                        "Breathing difficulty, chest pain, severe dehydration",
+                        "Symptoms persisting beyond 10 days or severe in young children/elderly"
+                    ]
+                }
+            },
+            diabetes_type2: {
+                name: "Diabetes (Type 2)",
+                description: "A metabolic disorder where the body cannot properly use insulin, leading to high blood sugar.",
+                symptoms: [
+                    "Excessive thirst",
+                    "Frequent urination",
+                    "Fatigue",
+                    "Slow wound healing",
+                    "Blurred vision"
+                ],
+                modern: [
+                    "Oral medicines like Metformin",
+                    "Insulin injections if severe",
+                    "Diet control and exercise"
+                ],
+                traditional: [
+                    "Bitter gourd (karela) juice",
+                    "Fenugreek seeds soaked overnight",
+                    "Regular yoga and pranayama"
+                ],
+                more: {
+                    causes: [
+                        "Insulin resistance with progressive beta‑cell dysfunction",
+                        "Risk factors: overweight, inactivity, family history, age"
+                    ],
+                    prevention: [
+                        "Healthy weight and balanced diet",
+                        "Regular physical activity (150+ min/week)",
+                        "Routine screening for at‑risk individuals"
+                    ],
+                    lifestyle: [
+                        "Carbohydrate portion control and high‑fiber foods",
+                        "Monitor glucose as advised and take medicines as prescribed",
+                        "Limit sugary beverages and ultra‑processed foods"
+                    ],
+                    doctorAdvice: [
+                        "Persistently high readings or frequent lows",
+                        "Foot wounds not healing, vision changes, recurrent infections",
+                        "If starting new symptoms like chest pain or severe weakness"
+                    ]
+                }
+            },
+            asthma: {
+                name: "Asthma",
+                description: "A chronic respiratory condition where the airways become inflamed and narrow.",
+                symptoms: [
+                    "Wheezing",
+                    "Coughing (especially at night)",
+                    "Shortness of breath",
+                    "Chest tightness"
+                ],
+                modern: [
+                    "Inhalers (bronchodilators, steroids)",
+                    "Allergy control medication"
+                ],
+                traditional: [
+                    "Turmeric with warm milk",
+                    "Breathing yoga (pranayama)",
+                    "Clove with honey"
+                ],
+                more: {
+                    causes: [
+                        "Airway inflammation and hyperreactivity",
+                        "Triggers: allergens, pollution, infections, exercise, cold air"
+                    ],
+                    prevention: [
+                        "Identify and avoid personal triggers",
+                        "Allergy management and annual flu vaccination",
+                        "Smoke‑free home environment"
+                    ],
+                    lifestyle: [
+                        "Correct inhaler technique and spacer use",
+                        "Asthma action plan and peak‑flow monitoring",
+                        "Warm‑up before exercise and regular follow‑up"
+                    ],
+                    doctorAdvice: [
+                        "Frequent night symptoms or reliever use >2×/week",
+                        "Severe breathlessness, blue lips/face, inability to speak in full sentences (emergency)",
+                        "Poor control despite medicines"
+                    ]
+                }
+            },
+            hypertension_high_bp: {
+                name: "Hypertension (High BP)",
+                description: "A condition where the force of blood against artery walls is consistently too high.",
+                symptoms: [
+                    "Headaches",
+                    "Dizziness",
+                    "Chest pain",
+                    "Vision problems"
+                ],
+                modern: [
+                    "Antihypertensive drugs (Amlodipine, Losartan)",
+                    "Low-salt diet",
+                    "Regular monitoring"
+                ],
+                traditional: [
+                    "Garlic consumption",
+                    "Meditation and yoga",
+                    "Ashwagandha for stress control"
+                ],
+                more: {
+                    causes: [
+                        "Often primary (essential) with multifactorial risks",
+                        "Secondary causes: kidney disease, endocrine disorders, medications"
+                    ],
+                    prevention: [
+                        "Reduce sodium intake and maintain healthy weight",
+                        "Regular aerobic activity and stress management",
+                        "Avoid tobacco; limit alcohol"
+                    ],
+                    lifestyle: [
+                        "Home BP monitoring and medication adherence",
+                        "DASH‑style diet rich in fruits/vegetables",
+                        "Regular sleep and follow‑up"
+                    ],
+                    doctorAdvice: [
+                        "Hypertensive emergency signs: BP ≥180/120 with chest pain, breathlessness, neuro symptoms (call emergency)",
+                        "Consistently elevated readings above your target",
+                        "Side‑effects or poor control on current therapy"
+                    ]
+                }
+            },
+            migraine: {
+                name: "Migraine",
+                description: "A neurological disorder that causes recurring headaches, often one-sided and intense.",
+                symptoms: [
+                    "Severe headache",
+                    "Nausea",
+                    "Sensitivity to light and sound"
+                ],
+                modern: [
+                    "Pain relievers (Ibuprofen, Paracetamol)",
+                    "Triptans for acute attacks",
+                    "Preventive medicines (Beta-blockers)"
+                ],
+                traditional: [
+                    "Peppermint oil massage",
+                    "Ginger tea",
+                    "Avoiding trigger foods"
+                ],
+                more: {
+                    causes: [
+                        "Neurovascular condition with genetic predisposition",
+                        "Triggers: stress, sleep changes, certain foods, hormones"
+                    ],
+                    prevention: [
+                        "Identify triggers with a headache diary",
+                        "Regular sleep, hydration, exercise",
+                        "Preventive medicines if frequent/severe"
+                    ],
+                    lifestyle: [
+                        "Rest in a dark, quiet room during attacks",
+                        "Relaxation/biofeedback and caffeine moderation",
+                        "Consider magnesium/riboflavin after consulting your clinician"
+                    ],
+                    doctorAdvice: [
+                        "New, worst headache of life or neurological deficits (emergency)",
+                        "Increasing frequency/severity despite treatment",
+                        "Headache after head injury or with fever/neck stiffness"
+                    ]
+                }
+            },
+            arthritis: {
+                name: "Arthritis",
+                description: "Inflammation of one or more joints, causing pain and stiffness.",
+                symptoms: [
+                    "Joint pain",
+                    "Swelling",
+                    "Stiffness",
+                    "Reduced mobility"
+                ],
+                modern: [
+                    "NSAIDs (Ibuprofen, Diclofenac)",
+                    "Physical therapy",
+                    "Joint replacement in severe cases"
+                ],
+                traditional: [
+                    "Turmeric with black pepper",
+                    "Hot sesame oil massage",
+                    "Yoga for flexibility"
+                ],
+                more: {
+                    causes: [
+                        "Osteoarthritis (wear‑and‑tear), rheumatoid arthritis (autoimmune), gout (uric acid)",
+                        "Prior joint injury, obesity, family history"
+                    ],
+                    prevention: [
+                        "Maintain healthy weight and joint protection",
+                        "Treat injuries early and stay active"
+                    ],
+                    lifestyle: [
+                        "Low‑impact exercises (walking, swimming)",
+                        "Strengthening and flexibility routines",
+                        "Heat/cold therapy for symptom relief"
+                    ],
+                    doctorAdvice: [
+                        "Hot, swollen, very painful joint with fever (possible infection)",
+                        "Rapidly worsening pain or new deformity",
+                        "Poor function despite conservative care"
+                    ]
+                }
+            },
+            indigestion_acidity: {
+                name: "Indigestion (Acidity)",
+                description: "A condition where the stomach has trouble breaking down food.",
+                symptoms: [
+                    "Heartburn",
+                    "Bloating",
+                    "Nausea",
+                    "Stomach discomfort"
+                ],
+                modern: [
+                    "Antacids (Gelusil, Eno)",
+                    "Proton pump inhibitors (Omeprazole)",
+                    "Dietary modifications"
+                ],
+                traditional: [
+                    "Jeera (cumin) water",
+                    "Ginger with lemon",
+                    "Buttermilk with black salt"
+                ],
+                more: {
+                    causes: [
+                        "Acid reflux, overeating, spicy/fatty foods, stress",
+                        "Medications such as NSAIDs; H. pylori in some cases"
+                    ],
+                    prevention: [
+                        "Smaller, earlier dinners and avoid trigger foods",
+                        "Avoid lying down 2–3 hours after meals; elevate head of bed"
+                    ],
+                    lifestyle: [
+                        "Eat slowly and chew thoroughly",
+                        "Limit caffeine, alcohol, and smoking"
+                    ],
+                    doctorAdvice: [
+                        "Black stools, vomiting blood, unintentional weight loss",
+                        "Persistent symptoms despite OTC treatment",
+                        "Severe pain with fever or repeated vomiting"
+                    ]
+                }
+            },
+            dengue_fever: {
+                name: "Dengue Fever",
+                description: "A mosquito-borne viral infection that reduces platelet count.",
+                symptoms: [
+                    "High fever",
+                    "Body pain",
+                    "Headache",
+                    "Rash",
+                    "Low platelets"
+                ],
+                modern: [
+                    "Paracetamol for fever",
+                    "IV fluids in severe cases",
+                    "Platelet transfusion if critical"
+                ],
+                traditional: [
+                    "Papaya leaf juice (for platelets)",
+                    "Giloy juice",
+                    "Coconut water for hydration"
+                ],
+                more: {
+                    causes: [
+                        "Dengue virus transmitted by Aedes mosquitoes",
+                        "Higher risk during/after rainy seasons"
+                    ],
+                    prevention: [
+                        "Remove stagnant water and use mosquito repellents/nets",
+                        "Wear long sleeves and ensure window/door screens"
+                    ],
+                    lifestyle: [
+                        "Adequate fluids and rest",
+                        "Use paracetamol for fever; avoid NSAIDs unless doctor advises"
+                    ],
+                    doctorAdvice: [
+                        "Bleeding, severe abdominal pain, persistent vomiting, drowsiness",
+                        "Signs of dehydration or very low platelets",
+                        "Worsening symptoms after initial improvement (critical phase)"
+                    ]
+                }
+            },
+            tuberculosis_tb: {
+                name: "Tuberculosis (TB)",
+                description: "A bacterial infection mainly affecting the lungs.",
+                symptoms: [
+                    "Persistent cough",
+                    "Night sweats",
+                    "Weight loss",
+                    "Fever",
+                    "Fatigue"
+                ],
+                modern: [
+                    "Anti-TB drugs (Rifampicin, Isoniazid, Pyrazinamide)",
+                    "Strict 6-month medication course",
+                    "Regular medical checkups"
+                ],
+                traditional: [
+                    "Turmeric milk",
+                    "Tulsi-based herbal tonics",
+                    "Nutritious diet"
+                ],
+                more: {
+                    causes: [
+                        "Mycobacterium tuberculosis spread through airborne droplets",
+                        "Risk increases with close, prolonged exposure"
+                    ],
+                    prevention: [
+                        "Adequate ventilation and cough etiquette",
+                        "Screening and treatment of latent TB; BCG in some regions"
+                    ],
+                    lifestyle: [
+                        "Full adherence to treatment plan (DOTS when applicable)",
+                        "Nutritious diet and rest"
+                    ],
+                    doctorAdvice: [
+                        "Cough lasting >2 weeks, blood in sputum, weight loss",
+                        "Medication side‑effects (e.g., jaundice, vision changes)",
+                        "Breathlessness or chest pain"
+                    ]
+                }
+            },
+            skin_acne: {
+                name: "Skin Acne",
+                description: "A skin condition where pores become clogged with oil and dead skin cells.",
+                symptoms: [
+                    "Pimples",
+                    "Blackheads",
+                    "Oily skin",
+                    "Inflammation"
+                ],
+                modern: [
+                    "Topical creams (Benzoyl peroxide, Retinoids)",
+                    "Antibiotics if severe",
+                    "Chemical peels or laser therapy"
+                ],
+                traditional: [
+                    "Neem paste face pack",
+                    "Aloe vera gel",
+                    "Sandalwood with rose water"
+                ],
+                more: {
+                    causes: [
+                        "Excess sebum, clogged pores, Cutibacterium acnes, hormones",
+                        "Cosmetics or friction from helmets/masks"
+                    ],
+                    prevention: [
+                        "Gentle skincare; non‑comedogenic products",
+                        "Shower after sweating; avoid heavy oils on face"
+                    ],
+                    lifestyle: [
+                        "Wash face twice daily and avoid picking",
+                        "Manage stress and get adequate sleep"
+                    ],
+                    doctorAdvice: [
+                        "Scarring or cystic acne",
+                        "No improvement after 2–3 months of OTC treatment",
+                        "Severe psychological distress due to acne"
+                    ]
+                }
+            }
+        };
+
+        // App State
+        const state = {
+            currentView: 'topics',
+            darkMode: localStorage.getItem('darkMode') === 'true',
+            selectedTopic: null,
+            selectedFeature: null,
+            previousView: null,
+            chatOpen: false
+        };
+
+        // Curated YouTube search queries per disease
+        const videoQueries = {
+            common_cold: {
+                treatment: 'common cold treatment doctor advice',
+                remedies: 'common cold home remedies evidence',
+                lifestyle: 'common cold self care tips'
+            },
+            diabetes_type2: {
+                treatment: 'type 2 diabetes treatment management 2024',
+                remedies: 'type 2 diabetes diet home remedies evidence',
+                lifestyle: 'type 2 diabetes diet exercise lifestyle tips'
+            },
+            asthma: {
+                treatment: 'asthma inhaler technique controller reliever',
+                remedies: 'asthma home remedies safety evidence',
+                lifestyle: 'asthma breathing exercises pranayama'
+            },
+            hypertension_high_bp: {
+                treatment: 'hypertension treatment guidelines patient education',
+                remedies: 'high blood pressure natural remedies evidence',
+                lifestyle: 'dash diet hypertension lifestyle tips'
+            },
+            migraine: {
+                treatment: 'migraine treatment triptans preventive options',
+                remedies: 'migraine home remedies evidence based',
+                lifestyle: 'migraine lifestyle triggers avoidance tips'
+            },
+            arthritis: {
+                treatment: 'arthritis pain management treatment options',
+                remedies: 'arthritis home remedies evidence based',
+                lifestyle: 'arthritis exercises physiotherapy knee hip hand'
+            },
+            indigestion_acidity: {
+                treatment: 'acidity indigestion treatment antacids ppi patient advice',
+                remedies: 'acidity home remedies safe options',
+                lifestyle: 'acid reflux diet lifestyle tips GERD'
+            },
+            dengue_fever: {
+                treatment: 'dengue fever treatment warning signs patient education',
+                remedies: 'dengue papaya leaf evidence safety myths',
+                lifestyle: 'dengue hydration self care advice'
+            },
+            tuberculosis_tb: {
+                treatment: 'tuberculosis treatment DOTS patient education',
+                remedies: 'tuberculosis home remedies myths facts',
+                lifestyle: 'tuberculosis nutrition lifestyle during treatment'
+            },
+            skin_acne: {
+                treatment: 'acne treatment benzoyl peroxide retinoids dermatologist advice',
+                remedies: 'acne home remedies evidence safety',
+                lifestyle: 'acne skin care routine non comedogenic tips'
+            }
+        };
+
+        // Optional: direct YouTube video IDs per disease for inline playback (no redirect)
+        // Fill these with real IDs (the part after v= in a YouTube URL), e.g., "dQw4w9WgXcQ"
+        // Example to enable inline playback for Common Cold:
+        // common_cold: { treatment: 'dQw4w9WgXcQ' }
+        const videoIds = {
+            common_cold: {
+                remedies: 'kXvOwXbdhPY',
+                treatment: 'DyBlpmXEsp8',
+                lifestyle: 'eCIoLKy6z_k'
+            },
+            diabetes_type2: {
+                remedies: 'zA_5fw0qh9Y',
+                treatment: 'OdIPCVgIJS0',
+                lifestyle: 'YhEirzPHMY0'
+            },
+            asthma: {
+                remedies: 'mW5eF-dgQxw',
+                treatment: 'JdgSAVIi9OQ',
+                lifestyle: 'U4aHjIHybXE'
+            },
+            hypertension_high_bp: {
+                remedies: 'yJk2LZ_RRfc',
+                treatment: '23NSzQLa5Ug',
+                lifestyle: 'vcMLmGreZ-s'
+            },
+            migraine: {
+                remedies: 'vBEs7jnlJ6U',
+                treatment: 'UFeCcEYLhlo',
+                lifestyle: 'ezruKvWrsGE'
+            },
+            arthritis: {
+                remedies: 'heEm-BTviG8',
+                treatment: 'JH_C6tWPjXQ',
+                lifestyle: 'Se7SGuJhqyE'
+            },
+            indigestion_acidity: {
+                remedies: 'OsPTZPkkQ1w',
+                treatment: 'jsT1ylTz3d8',
+                lifestyle: '0hd3ih1Lr2g'
+            },
+            dengue_fever: {
+                remedies: 'UaAkM4k-chk',
+                treatment: 'H6RUoDSM4Go',
+                lifestyle: 'pauOQ-JwhJo'
+            },
+            tuberculosis_tb: {
+                remedies: 'XJM_3IYrLmM',
+                treatment: 'nwlj6rjpUx0',
+                lifestyle: 'hGKUx14Dpuw'
+            },
+            skin_acne: {
+                remedies: 'tZ8oL9y3N7E',
+                treatment: 'YNEPoPFKiqE',
+                lifestyle: 'pZ4cM3uUjRk'
+            }
+        };
+
+        // Helpers for custom inline video selection
+        function parseYouTubeId(input) {
+            if (!input) return null;
+            // If only ID provided
+            if (/^[a-zA-Z0-9_-]{11}$/.test(input)) return input;
+            try {
+                const url = new URL(input);
+                if (url.hostname.includes('youtube.com')) {
+                    const id = url.searchParams.get('v');
+                    if (id && /^[a-zA-Z0-9_-]{11}$/.test(id)) return id;
+                }
+                if (url.hostname === 'youtu.be') {
+                    const id = url.pathname.slice(1);
+                    if (id && /^[a-zA-Z0-9_-]{11}$/.test(id)) return id;
+                }
+            } catch (e) { /* ignore parse errors */ }
+            return null;
+        }
+
+        function getCustomVideoId(diseaseKey) {
+            try {
+                return localStorage.getItem(`videoId_${diseaseKey}`) || null;
+            } catch (e) { return null; }
+        }
+
+        function setCustomVideoId(diseaseKey, videoId) {
+            try {
+                if (videoId) localStorage.setItem(`videoId_${diseaseKey}`, videoId);
+                else localStorage.removeItem(`videoId_${diseaseKey}`);
+            } catch (e) { /* ignore */ }
+        }
+
+        // DOM Elements
+        const elements = {
+            app: document.getElementById('app'),
+            landingPage: document.getElementById('landing-page'),
+            healthTopics: document.getElementById('health-topics'),
+            healthTopicsList: document.getElementById('health-topics-list'),
+            searchSection: document.getElementById('search-section'),
+            searchInput: document.getElementById('search-input'),
+            searchButton: document.getElementById('search-button'),
+            searchMessage: document.getElementById('search-message'),
+            searchHint: document.getElementById('search-hint'),
+            infoSection: document.getElementById('info-section'),
+            infoTitle: document.getElementById('info-title'),
+            infoContent: document.getElementById('info-content'),
+            backButton: document.getElementById('back-button'),
+            getStarted: document.getElementById('get-started'),
+            themeToggle: document.getElementById('theme-toggle'),
+            chatToggle: document.getElementById('chat-toggle'),
+            chatPanel: document.getElementById('chat-panel'),
+            chatClose: document.getElementById('chat-close'),
+            chatMessages: document.getElementById('chat-messages'),
+            chatInput: document.getElementById('chat-input'),
+            chatSend: document.getElementById('chat-send'),
+            chatSuggestions: document.getElementById('chat-suggestions'),
+            featureCards: document.querySelectorAll('.feature-card'),
+            healthTopicButtons: document.querySelectorAll('.health-topic')
+        };
+
+        // Initialize App
+        function initApp() {
+            // Set dark mode if enabled
+            if (state.darkMode) {
+                document.body.classList.add('dark-mode');
+            }
+
+            // Set up event listeners
+            setupEventListeners();
+
+            // Populate topics from database
+            renderHealthTopics();
+        }
+
+        function renderMoreSections(disease) {
+            if (!disease.more) return '';
+            const { causes = [], prevention = [], lifestyle = [], doctorAdvice = [] } = disease.more;
+            const section = (title, items, icon, color) => items.length ? `
+                <div class="mb-6 bg-white dark:bg-slate-700 p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-2 dark:text-white flex items-center">
+                        <i class="fas ${icon} mr-2 ${color}"></i> ${title}
+                    </h3>
+                    <ul class="space-y-2 pl-5">
+                        ${items.map(i => `
+                            <li class=\"relative pl-5 dark:text-gray-300\"><span class=\"absolute left-0 top-0 ${color.replace('text-','')}\">•</span> ${i}</li>
+                        `).join('')}
+                    </ul>
+                </div>
+            ` : '';
+            return `
+                ${section('Causes', causes, 'fa-virus', 'text-blue-500')}
+                ${section('Prevention', prevention, 'fa-shield-heart', 'text-green-500')}
+                ${section('Lifestyle & Self-care', lifestyle, 'fa-heart-pulse', 'text-purple-500')}
+                ${section('When to see a doctor', doctorAdvice, 'fa-triangle-exclamation', 'text-red-500')}
+            `;
+        }
+
+        function renderVideoAdvice(name, key) {
+            const vids = videoIds[key] || {};
+            const custom = getCustomVideoId(key);
+            // Priority: custom → treatment → remedies → lifestyle
+            if (custom || vids.treatment || vids.remedies || vids.lifestyle) {
+                const toEmbed = [];
+                if (custom) toEmbed.push({ label: 'Selected', id: custom });
+                if (vids.treatment) toEmbed.push({ label: 'Treatment', id: vids.treatment });
+                if (vids.remedies) toEmbed.push({ label: 'Home remedies', id: vids.remedies });
+                if (vids.lifestyle) toEmbed.push({ label: 'Lifestyle & exercises', id: vids.lifestyle });
+                const players = toEmbed.slice(0, 3).map((v, idx) => {
+                    const iframeId = `yt-${key}-${idx}`;
+                    const src = `https://www.youtube.com/embed/${encodeURIComponent(v.id)}?rel=0&modestbranding=1&enablejsapi=1`;
+                    return `
+                        <div class="bg-black rounded-xl overflow-hidden shadow">
+                            <div class="px-3 pt-2 text-xs font-medium text-white/90">${v.label}</div>
+                            <iframe id="${iframeId}" data-yt-id="${v.id}" data-yt-key="${key}" data-yt-label="${v.label}" data-yt-name="${name}" class="w-full h-56 md:h-64" src="${src}" title="${name} ${v.label} video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    `;
+                }).join('');
+                return `
+                    <div class="mt-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-lg font-semibold dark:text-white flex items-center">
+                                <i class="fas fa-video mr-2 text-rose-500"></i> Videos: ${name}
+                            </h3>
+                            <button data-action="set-video" data-key="${key}" class="text-xs bg-slate-200 dark:bg-slate-600 text-slate-800 dark:text-white px-3 py-1 rounded-full hover:opacity-90">Change video</button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            ${players}
+                        </div>
+                        <p class="text-xs text-gray-600 dark:text-gray-400 mt-2">Educational reference; not a substitute for medical advice.</p>
+                    </div>
+                `;
+            }
+            // Fallback: inline playlist search (still plays within app)
+            const curated = videoQueries[key];
+            const q = curated ? curated.treatment : `${name} treatment`;
+            const query = encodeURIComponent(q);
+            const src = `https://www.youtube.com/embed?listType=search&list=${query}&rel=0&modestbranding=1&enablejsapi=1`;
+            return `
+                <div class="mt-8">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-lg font-semibold dark:text-white flex items-center">
+                            <i class="fas fa-video mr-2 text-rose-500"></i> Video: ${name} – Treatment
+                        </h3>
+                        <button data-action="set-video" data-key="${key}" class="text-xs bg-slate-200 dark:bg-slate-600 text-slate-800 dark:text-white px-3 py-1 rounded-full hover:opacity-90">Set custom video</button>
+                    </div>
+                    <div class="w-full rounded-xl overflow-hidden shadow bg-black">
+                        <iframe id="yt-${key}-search" data-yt-search="${q}" data-yt-key="${key}" data-yt-label="Treatment" data-yt-name="${name}" class="w-full h-64 md:h-96" src="${src}" title="${name} treatment video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-2">If this playlist does not load, click “Set custom video” and paste a YouTube URL.</p>
+                </div>
+            `;
+        }
+        // Set up event listeners
+        function setupEventListeners() {
+            // Navigation
+            elements.getStarted.addEventListener('click', () => {
+                document.querySelector('.pulse').classList.remove('pulse');
+            });
+
+            // Theme toggle
+            elements.themeToggle.addEventListener('click', toggleDarkMode);
+
+            // Feature cards
+            elements.featureCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Remove active class from all cards
+                    elements.featureCards.forEach(c => c.classList.remove('active'));
+
+                    // Add active class to clicked card
+                    card.classList.add('active');
+
+                    // Store selected feature
+                    state.selectedFeature = card.dataset.type;
+
+                    // Go to search interface as second step
+                    goToSearch();
+                });
+            });
+
+            // Health topics
+            // Note: dynamic buttons added in renderHealthTopics
+
+            // Search interactions
+            elements.searchButton.addEventListener('click', performSearch);
+            elements.searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') performSearch();
+            });
+
+            // Back button
+            elements.backButton.addEventListener('click', () => {
+                elements.infoSection.classList.add('hidden');
+                if (state.previousView === 'search') {
+                    elements.searchSection.classList.remove('hidden');
+                    state.currentView = 'search';
+                    elements.searchInput.focus();
+                } else {
+                    elements.healthTopics.classList.remove('hidden');
+                    state.currentView = 'topics';
+                    // Reset feature selection when returning to topics
+                    elements.featureCards.forEach(c => c.classList.remove('active'));
+                    state.selectedFeature = null;
+                }
+            });
+
+            // Chat toggle
+            elements.chatToggle.addEventListener('click', toggleChat);
+            if (elements.chatClose) elements.chatClose.addEventListener('click', toggleChat);
+
+            // Chat send
+            if (elements.chatSend) elements.chatSend.addEventListener('click', handleUserMessage);
+            if (elements.chatInput) elements.chatInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') handleUserMessage();
+            });
+
+            // Quick suggestions
+            if (elements.chatSuggestions) {
+                elements.chatSuggestions.addEventListener('click', (e) => {
+                    const connect = e.target.closest('[data-action="connect-llm"]');
+                    if (connect) {
+                        openLlmConfigModal();
+                        return;
+                    }
+                    const btn = e.target.closest('[data-prompt]');
+                    if (!btn) return;
+                    elements.chatInput.value = btn.getAttribute('data-prompt') || '';
+                    handleUserMessage();
+                });
+            }
+
+            // Delegate click for setting custom video
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-action="set-video"]');
+                if (!btn) return;
+                const key = btn.getAttribute('data-key');
+                const input = prompt('Paste a YouTube URL or Video ID for the treatment video:');
+                const vid = parseYouTubeId(input);
+                if (!vid) {
+                    alert('Could not extract a valid YouTube video ID.');
+                    return;
+                }
+                setCustomVideoId(key, vid);
+                // Re-render current disease view
+                if (state.selectedTopic === key) {
+                    showInfo(key);
+                }
+            });
+
+            // Log iframe load errors to help diagnose unavailable videos
+            window.addEventListener('message', (event) => {
+                // Basic guard
+                if (!event || !event.data) return;
+                try {
+                    const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+                    // Some players may post error info; just surface minimal info
+                    if (data && data.event === 'onError') {
+                        console.warn('YouTube embed error', data);
+                    }
+                } catch (_) { /* ignore */ }
+            });
+        }
+
+        // Render health topics dynamically from database (first 10 by default)
+        function renderHealthTopics() {
+            if (!elements.healthTopicsList) return;
+            const entries = Object.entries(medicalDatabase);
+            const top = entries.slice(0, 10);
+            const iconByKey = (key) => {
+                if (key.includes('diabetes')) return 'fa-syringe';
+                if (key.includes('hypertension') || key.includes('bp')) return 'fa-heartbeat';
+                if (key.includes('asthma')) return 'fa-lungs';
+                if (key.includes('arthritis')) return 'fa-bone';
+                if (key.includes('dengue')) return 'fa-viruses';
+                if (key.includes('tuberculosis')) return 'fa-lungs';
+                if (key.includes('acne') || key.includes('skin')) return 'fa-spray-can-sparkles';
+                if (key.includes('indigestion')) return 'fa-stomach';
+                if (key.includes('migraine')) return 'fa-head-side-virus';
+                return 'fa-notes-medical';
+            };
+
+            elements.healthTopicsList.innerHTML = top.map(([key, item]) => `
+                <button class="health-topic bg-white px-4 py-2 rounded-full shadow hover:shadow-md hover:bg-blue-50 transition-all dark:bg-slate-700 dark:hover:bg-slate-600 dark:text-white" data-topic="${key}">
+                    <i class="fas ${iconByKey(key)} mr-2"></i> ${item.name}
+                </button>
+            `).join('');
+
+            // Wire click handlers for newly created buttons
+            document.querySelectorAll('.health-topic').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const topic = e.currentTarget.dataset.topic;
+                    showInfo(topic);
+                });
+            });
+        }
+
+        // Navigate to Search (Second Interface)
+        function goToSearch() {
+            // Update hint based on selected feature
+            const feature = state.selectedFeature;
+            let hint = 'Search a disease to view both modern and traditional options.';
+            if (feature === 'modern') hint = 'Mode: Modern Medicine. Search a disease to view modern treatments.';
+            else if (feature === 'traditional') hint = 'Mode: Traditional Remedies. Search a disease to view natural remedies.';
+            else if (feature === 'assistant') hint = 'Mode: Health Assistant. Search a disease to get assistant-style guidance.';
+            elements.searchHint.textContent = hint;
+
+            // Show search, hide topics and info
+            elements.healthTopics.classList.add('hidden');
+            elements.infoSection.classList.add('hidden');
+            elements.searchSection.classList.remove('hidden');
+
+            // Clear previous messages
+            elements.searchMessage.textContent = '';
+            elements.searchInput.value = '';
+            elements.searchInput.focus();
+
+            state.currentView = 'search';
+        }
+
+        // Execute a search and show results according to selected feature
+        async function performSearch() {
+            const rawQuery = elements.searchInput.value.trim();
+            const query = rawQuery.toLowerCase();
+            if (!query) {
+                elements.searchMessage.textContent = 'Please enter a disease name.';
+                return;
+            }
+
+            // Try direct key match first
+            let key = null;
+            if (medicalDatabase[query]) {
+                key = query;
+            } else {
+                // Try matching by disease display name
+                const normalized = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+                for (const [dbKey, value] of Object.entries(medicalDatabase)) {
+                    const name = normalized(value.name.replace(/\([^)]*\)/g, ''));
+                    const exact = name === query || normalized(value.name) === query;
+                    const partial = name.includes(query) || normalized(value.name).includes(query);
+                    if (exact || partial) { key = dbKey; break; }
+                }
+            }
+
+            if (key) {
+                elements.searchMessage.textContent = '';
+                showInfo(key);
+                return;
+            }
+
+            // Fallback to external knowledge (Wikipedia)
+            elements.searchMessage.textContent = 'Searching broader knowledge…';
+            try {
+                await showExternalInfoFromQuery(rawQuery);
+                elements.searchMessage.textContent = '';
+            } catch (err) {
+                elements.searchMessage.textContent = 'Could not find reliable information for that term.';
+            }
+        }
+
+        // Chat: toggle panel
+        function toggleChat() {
+            state.chatOpen = !state.chatOpen;
+            elements.chatPanel.classList.toggle('hidden', !state.chatOpen);
+            if (state.chatOpen) {
+                if (!elements.chatMessages || elements.chatMessages.childElementCount === 0) {
+                    addChatMessage('bot', "Hi! I'm your Health Assistant. Ask about symptoms, modern/traditional treatment, prevention, causes, or lifestyle for any disease.");
+                    addChatMessage('bot', "Try: 'symptoms of asthma', 'modern treatment for diabetes', or 'prevention of dengue'.");
+                }
+                setTimeout(() => elements.chatInput && elements.chatInput.focus(), 50);
+            }
+        }
+
+        // Chat: append message
+        function addChatMessage(role, text) {
+            const wrap = document.createElement('div');
+            wrap.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+            const bubble = document.createElement('div');
+            bubble.className = role === 'user'
+                ? 'max-w-[80%] bg-blue-600 text-white px-3 py-2 rounded-2xl rounded-br-sm whitespace-pre-wrap'
+                : 'max-w-[80%] bg-white dark:bg-slate-700 text-slate-800 dark:text-white px-3 py-2 rounded-2xl rounded-bl-sm whitespace-pre-wrap shadow';
+            bubble.textContent = text;
+            wrap.appendChild(bubble);
+            elements.chatMessages.appendChild(wrap);
+            elements.chatMessages.scrollTop = elements.chatMessages.scrollHeight;
+        }
+
+        // Chat: handle send
+        function handleUserMessage() {
+            const q = (elements.chatInput.value || '').trim();
+            if (!q) return;
+            addChatMessage('user', q);
+            elements.chatInput.value = '';
+            if (llmConfig.enabled) {
+                callLLM(q).then(answer => addChatMessage('bot', answer)).catch(() => addChatMessage('bot', generateBotReply(q)));
+            } else {
+                setTimeout(() => {
+                    const reply = generateBotReply(q);
+                    addChatMessage('bot', reply);
+                }, 150);
+            }
+        }
+
+        // Chat: simple intent detection and response using medicalDatabase
+        function generateBotReply(message) {
+            const text = message.toLowerCase();
+            let matchedKey = null;
+            let matchedValue = null;
+            for (const [key, val] of Object.entries(medicalDatabase)) {
+                const nameLc = val.name.toLowerCase();
+                if (text.includes(key) || text.includes(nameLc) || nameLc.split(/\s+/).some(w => w.length > 3 && text.includes(w))) {
+                    matchedKey = key;
+                    matchedValue = val;
+                    break;
+                }
+            }
+
+            const isSymptoms = /(symptom|sign)/.test(text);
+            const isModern = /(modern|medicine|drug|pill|allopath|doctor|treatment)/.test(text);
+            const isTraditional = /(tradition|remedy|home|natural|ayur|herb)/.test(text);
+            const isPrevention = /(prevent|avoid|stop)/.test(text);
+            const isCauses = /(cause|why|reason)/.test(text);
+            const isLifestyle = /(lifestyle|diet|exercise|routine|self\s*care|manage)/.test(text);
+            const isDoctor = /(doctor|when to see|emergency|serious)/.test(text);
+
+            if (!matchedKey) {
+                const examples = Object.values(medicalDatabase).slice(0, 5).map(d => d.name).join(', ');
+                return `Tell me a disease name and what you need. Example: "symptoms of ${Object.values(medicalDatabase)[0].name}". Try: ${examples}.`;
+            }
+
+            const d = matchedValue;
+            const bullet = (items, limit = 6) => (items || []).slice(0, limit).map(i => `• ${i}`).join('\n');
+
+            if (isCauses && d.more?.causes) return `${d.name} – Causes:\n${bullet(d.more.causes)}`;
+            if (isPrevention && d.more?.prevention) return `${d.name} – Prevention:\n${bullet(d.more.prevention)}`;
+            if (isLifestyle && d.more?.lifestyle) return `${d.name} – Lifestyle & self‑care:\n${bullet(d.more.lifestyle)}`;
+            if (isDoctor && d.more?.doctorAdvice) return `${d.name} – When to see a doctor:\n${bullet(d.more.doctorAdvice)}`;
+            if (isSymptoms && d.symptoms) return `${d.name} – Symptoms:\n${bullet(d.symptoms)}`;
+
+            const wantsModern = isModern || (!isTraditional && state.selectedFeature === 'modern');
+            const wantsTraditional = isTraditional || (!isModern && state.selectedFeature === 'traditional');
+
+            if (wantsModern && d.modern && wantsTraditional && d.traditional) {
+                return `${d.name} – Modern treatment:\n${bullet(d.modern)}\n\nTraditional remedies:\n${bullet(d.traditional)}`;
+            }
+            if (wantsModern && d.modern) return `${d.name} – Modern treatment:\n${bullet(d.modern)}`;
+            if (wantsTraditional && d.traditional) return `${d.name} – Traditional remedies:\n${bullet(d.traditional)}`;
+
+            return `${d.name}: ${d.description}\n\nSymptoms:\n${bullet(d.symptoms)}\n\nModern treatment:\n${bullet(d.modern)}\n\nTraditional remedies:\n${bullet(d.traditional)}`;
+        }
+
+        // ====== LLM integration (client-side fetch to your API) ======
+        const llmConfig = {
+            enabled: false,
+            endpoint: localStorage.getItem('llm_endpoint') || '',
+            apiKey: localStorage.getItem('llm_api_key') || ''
+        };
+
+        async function callLLM(prompt) {
+            if (!llmConfig.endpoint) throw new Error('No endpoint');
+            const res = await fetch(llmConfig.endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(llmConfig.apiKey ? { 'Authorization': `Bearer ${llmConfig.apiKey}` } : {})
+                },
+                body: JSON.stringify({ prompt })
+            });
+            if (!res.ok) throw new Error('LLM error');
+            const data = await res.json();
+            const text = data.text || data.answer || JSON.stringify(data);
+            return text;
+        }
+
+        function openLlmConfigModal() {
+            const ep = prompt('Enter your LLM HTTP endpoint (POST JSON, returns {text}):', llmConfig.endpoint);
+            if (ep === null) return;
+            const key = prompt('Enter API key (optional, stored locally):', llmConfig.apiKey);
+            llmConfig.endpoint = ep.trim();
+            llmConfig.apiKey = (key || '').trim();
+            try {
+                localStorage.setItem('llm_endpoint', llmConfig.endpoint);
+                localStorage.setItem('llm_api_key', llmConfig.apiKey);
+                llmConfig.enabled = !!llmConfig.endpoint;
+                addChatMessage('bot', llmConfig.enabled ? 'LLM connected. I will use it for replies.' : 'LLM disabled. Using built-in replies.');
+            } catch (_) {
+                llmConfig.enabled = !!llmConfig.endpoint;
+            }
+        }
+
+        async function showExternalInfoFromQuery(query) {
+            const title = await searchWikipediaTitle(query);
+            if (!title) throw new Error('No title');
+
+            const summary = await fetchWikipediaSummary(title);
+
+            // Try to get relevant sections for modes
+            const modernSectionHtml = await fetchWikipediaSectionHtml(title, /(treatment|management|therapy|medication)/i);
+            const traditionalSectionHtml = await fetchWikipediaSectionHtml(title, /(alternative|complementary|traditional|ayurveda|home\s*remedies)/i);
+
+            // Build content based on selectedFeature
+            let content = '';
+            if (!state.selectedFeature) {
+                content = `
+                    <p class="dark:text-gray-300 mb-4">${summary}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 dark:bg-slate-700 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold mb-2 dark:text-white flex items-center">
+                                <i class="fas fa-pills mr-2 text-blue-500"></i> Modern Treatment
+                            </h3>
+                            ${modernSectionHtml ? modernSectionHtml : '<p class="dark:text-gray-300">Specific treatment details were not found. Please consult a healthcare professional.</p>'}
+                        </div>
+                        <div class="bg-green-50 dark:bg-slate-700 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold mb-2 dark:text-white flex items-center">
+                                <i class="fas fa-leaf mr-2 text-green-500"></i> Traditional Remedies
+                            </h3>
+                            ${traditionalSectionHtml ? traditionalSectionHtml : '<p class="dark:text-gray-300">Curated traditional remedies are unavailable. Evidence quality varies; consult a professional.</p>'}
+                        </div>
+                    </div>
+                `;
+            } else if (state.selectedFeature === 'modern') {
+                content = `
+                    <p class="dark:text-gray-300 mb-4">${summary}</p>
+                    <div class="bg-blue-50 dark:bg-slate-700 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-2 dark:text-white flex items-center">
+                            <i class="fas fa-pills mr-2 text-blue-500"></i> Modern Treatment
+                        </h3>
+                        ${modernSectionHtml ? modernSectionHtml : '<p class="dark:text-gray-300">Specific treatment details were not found. Please consult a healthcare professional.</p>'}
+                    </div>
+                `;
+            } else if (state.selectedFeature === 'traditional') {
+                content = `
+                    <p class="dark:text-gray-300 mb-4">${summary}</p>
+                    <div class="bg-green-50 dark:bg-slate-700 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-2 dark:text-white flex items-center">
+                            <i class="fas fa-leaf mr-2 text-green-500"></i> Traditional Remedies
+                        </h3>
+                        ${traditionalSectionHtml ? traditionalSectionHtml : '<p class="dark:text-gray-300">Curated traditional remedies are unavailable. Evidence quality varies; consult a professional.</p>'}
+                    </div>
+                `;
+            } else if (state.selectedFeature === 'assistant') {
+                content = `
+                    <div class="text-center py-4">
+                        <div class="inline-block bg-purple-100 dark:bg-slate-700 p-4 rounded-full mb-4">
+                            <i class="fas fa-robot text-purple-500 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 dark:text-white">Health Assistant</h3>
+                        <p class="dark:text-gray-300 mb-6">${summary}</p>
+                        <div class="bg-gray-100 dark:bg-slate-700 rounded-lg p-4 text-left">
+                            <div class="flex mb-3">
+                                <div class="bg-white dark:bg-slate-600 w-8 h-8 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-user text-blue-500"></i>
+                                </div>
+                                <div class="bg-white dark:bg-slate-600 rounded-lg px-4 py-2">
+                                    What are the recommended treatments?
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="bg-white dark:bg-slate-600 w-8 h-8 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-robot text-purple-500"></i>
+                                </div>
+                                <div class="bg-purple-100 dark:bg-slate-600 rounded-lg px-4 py-2">
+                                    ${modernSectionHtml ? 'Here are treatment details based on reliable sources:' : 'Treatment details vary by severity. Please consult a healthcare professional.'}
+                                </div>
+                            </div>
+                        </div>
+                        <button class="mt-6 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-full transition-colors">
+                            <i class="fas fa-comment-medical mr-2"></i> Ask a Question
+                        </button>
+                    </div>
+                `;
+            }
+
+            elements.infoTitle.textContent = title;
+            elements.infoContent.innerHTML = content;
+
+            // Navigate to info view
+            state.previousView = state.currentView;
+            state.currentView = 'info';
+            elements.healthTopics.classList.add('hidden');
+            elements.searchSection.classList.add('hidden');
+            elements.infoSection.classList.remove('hidden');
+            elements.infoSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function searchWikipediaTitle(query) {
+            const url = `https://en.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(query)}&limit=1&namespace=0&format=json&origin=*`;
+            const res = await fetch(url);
+            if (!res.ok) return null;
+            const data = await res.json();
+            const titles = data && data[1];
+            return titles && titles.length ? titles[0] : null;
+        }
+
+        async function fetchWikipediaSummary(title) {
+            const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
+            const res = await fetch(url);
+            if (!res.ok) return '';
+            const data = await res.json();
+            return data.extract || '';
+        }
+
+        async function fetchWikipediaSectionHtml(title, sectionNameRegex) {
+            // Get sections
+            const secUrl = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(title)}&prop=sections&format=json&origin=*`;
+            const secRes = await fetch(secUrl);
+            if (!secRes.ok) return null;
+            const secData = await secRes.json();
+            const sections = (secData && secData.parse && secData.parse.sections) || [];
+            const match = sections.find(s => sectionNameRegex.test(s.line));
+            if (!match) return null;
+            const idx = match.index;
+            const textUrl = `https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(title)}&prop=text&section=${encodeURIComponent(idx)}&format=json&origin=*`;
+            const textRes = await fetch(textUrl);
+            if (!textRes.ok) return null;
+            const textData = await textRes.json();
+            const html = textData && textData.parse && textData.parse.text && textData.parse.text['*'];
+            // Wrap to ensure consistent styling
+            return html ? `<div class=\"prose prose-sm max-w-none dark:prose-invert\">${html}</div>` : null;
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            state.darkMode = !state.darkMode;
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', state.darkMode);
+        }
+
+        // Show information for a health topic
+        function showInfo(topic) {
+            state.selectedTopic = topic;
+            const disease = medicalDatabase[topic];
+
+            if (!disease) return;
+
+            // Update title
+            elements.infoTitle.textContent = disease.name;
+
+            // Update content based on selected feature
+            let content = '';
+
+            if (!state.selectedFeature) {
+                // Default view - show both
+                content = `
+                    <p class="dark:text-gray-300 mb-4">${disease.description}</p>
+
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-2 dark:text-white flex items-center">
+                            <i class="fas fa-exclamation-circle mr-2 text-blue-500"></i> Symptoms
+                        </h3>
+                        <ul class="space-y-2 pl-5">
+                            ${disease.symptoms.map(s => `
+                                <li class="relative pl-5 dark:text-gray-300">
+                                    <span class="absolute left-0 top-0 text-blue-500">•</span> ${s}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    ${renderMoreSections(disease)}
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 dark:bg-slate-700 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold mb-2 dark:text-white flex items-center">
+                                <i class="fas fa-pills mr-2 text-blue-500"></i> Modern Treatment
+                            </h3>
+                            <ul class="space-y-2 pl-5">
+                                ${disease.modern.map(m => `
+                                    <li class="relative pl-5 dark:text-gray-300">
+                                        <span class="absolute left-0 top-0 text-blue-500">•</span> ${m}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="bg-green-50 dark:bg-slate-700 p-4 rounded-lg">
+                            <h3 class="text-lg font-semibold mb-2 dark:text-white flex items-center">
+                                <i class="fas fa-leaf mr-2 text-green-500"></i> Traditional Remedies
+                            </h3>
+                            <ul class="space-y-2 pl-5">
+                                ${disease.traditional.map(t => `
+                                    <li class="relative pl-5 dark:text-gray-300">
+                                        <span class="absolute left-0 top-0 text-green-500">•</span> ${t}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    ${renderVideoAdvice(disease.name, topic)}
+                `;
+            } else if (state.selectedFeature === 'modern') {
+                // Modern only
+                content = `
+                    <p class="dark:text-gray-300 mb-4">${disease.description}</p>
+
+                    ${renderMoreSections(disease)}
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-2 dark:text-white flex items-center">
+                            <i class="fas fa-exclamation-circle mr-2 text-blue-500"></i> Symptoms
+                        </h3>
+                        <ul class="space-y-2 pl-5">
+                            ${disease.symptoms.map(s => `
+                                <li class="relative pl-5 dark:text-gray-300">
+                                    <span class="absolute left-0 top-0 text-blue-500">•</span> ${s}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="bg-blue-50 dark:bg-slate-700 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-2 dark:text-white flex items-center">
+                            <i class="fas fa-pills mr-2 text-blue-500"></i> Modern Treatment
+                        </h3>
+                        <ul class="space-y-2 pl-5">
+                            ${disease.modern.map(m => `
+                                <li class="relative pl-5 dark:text-gray-300">
+                                    <span class="absolute left-0 top-0 text-blue-500">•</span> ${m}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    ${renderVideoAdvice(disease.name, topic)}
+                `;
+            } else if (state.selectedFeature === 'traditional') {
+                // Traditional only
+                content = `
+                    <p class="dark:text-gray-300 mb-4">${disease.description}</p>
+
+                    ${renderMoreSections(disease)}
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-2 dark:text-white flex items-center">
+                            <i class="fas fa-exclamation-circle mr-2 text-blue-500"></i> Symptoms
+                        </h3>
+                        <ul class="space-y-2 pl-5">
+                            ${disease.symptoms.map(s => `
+                                <li class="relative pl-5 dark:text-gray-300">
+                                    <span class="absolute left-0 top-0 text-blue-500">•</span> ${s}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="bg-green-50 dark:bg-slate-700 p-4 rounded-lg">
+                        <h3 class="text-lg font-semibold mb-2 dark:text-white flex items-center">
+                            <i class="fas fa-leaf mr-2 text-green-500"></i> Traditional Remedies
+                        </h3>
+                        <ul class="space-y-2 pl-5">
+                            ${disease.traditional.map(t => `
+                                <li class="relative pl-5 dark:text-gray-300">
+                                    <span class="absolute left-0 top-0 text-green-500">•</span> ${t}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    ${renderVideoAdvice(disease.name, topic)}
+                `;
+            } else if (state.selectedFeature === 'assistant') {
+                // Health assistant
+                content = `
+                    <div class="text-center py-4">
+                        <div class="inline-block bg-purple-100 dark:bg-slate-700 p-4 rounded-full mb-4">
+                            <i class="fas fa-robot text-purple-500 text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 dark:text-white">Health Assistant</h3>
+                        <p class="dark:text-gray-300 mb-6">Ask me about ${disease.name} treatments, symptoms, or management strategies</p>
+
+                        <div class="bg-gray-100 dark:bg-slate-700 rounded-lg p-4 text-left">
+                            <div class="flex mb-3">
+                                <div class="bg-white dark:bg-slate-600 w-8 h-8 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-user text-blue-500"></i>
+                                </div>
+                                <div class="bg-white dark:bg-slate-600 rounded-lg px-4 py-2">
+                                    What are the best treatments for ${disease.name}?
+                                </div>
+                            </div>
+
+                            <div class="flex">
+                                <div class="bg-white dark:bg-slate-600 w-8 h-8 rounded-full flex items-center justify-center mr-3">
+                                    <i class="fas fa-robot text-purple-500"></i>
+                                </div>
+                                <div class="bg-purple-100 dark:bg-slate-600 rounded-lg px-4 py-2">
+                                    For ${disease.name}, both modern and traditional approaches can be effective. Modern treatments include ${disease.modern[0].toLowerCase()}. Traditional remedies suggest ${disease.traditional[0].toLowerCase()}.
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="mt-6 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-full transition-colors">
+                            <i class="fas fa-comment-medical mr-2"></i> Ask a Question
+                        </button>
+                    </div>
+                    ${renderVideoAdvice(disease.name, topic)}
+                `;
+            }
+
+            elements.infoContent.innerHTML = content;
+
+            // Show info section
+            state.previousView = state.currentView;
+            state.currentView = 'info';
+            elements.healthTopics.classList.add('hidden');
+            elements.searchSection.classList.add('hidden');
+            elements.infoSection.classList.remove('hidden');
+
+            // Scroll to info section
+            elements.infoSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize the app
+        initApp();
+    </script>
+</body>
+</html>
